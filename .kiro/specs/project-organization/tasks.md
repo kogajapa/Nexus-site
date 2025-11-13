@@ -1,0 +1,194 @@
+# Plano de Implementação - Reorganização do Projeto
+
+- [x] 1. Preparar estrutura base e backup
+  - Criar backup da estrutura atual para possível rollback
+  - Criar novas pastas da estrutura proposta
+  - Verificar se não há conflitos com arquivos existentes
+  - _Requisitos: 1.1, 1.2_
+
+- [-] 2. Reorganizar e limpar assets
+  - [x] 2.1 Consolidar logos duplicados
+    - Identificar logos duplicados entre `assets/` e `public/assets/`
+    - Manter apenas a versão de melhor qualidade
+    - Renomear `Logo_branca_v2.png` para `logo-white.png`
+    - _Requisitos: 2.1, 2.2, 3.1, 3.2_
+
+  - [ ] 2.2 Criar nova estrutura de assets
+    - Criar pasta `public/images/logos/`
+    - Criar pasta `public/icons/` para futuros ícones
+    - Mover logos para estrutura organizada
+    - Remover pasta `assets/` da raiz se vazia
+    - _Requisitos: 3.1, 3.2, 3.3_
+
+- [ ] 3. Reorganizar documentação
+  - [ ] 3.1 Criar estrutura de documentação
+    - Criar pasta `docs/` na raiz
+    - Criar subpasta `docs/components/`
+    - _Requisitos: 2.2, 4.4_
+  - [ ] 3.2 Mover documentação de componentes
+    - Mover `AnimatedSectionHeader.md` para `docs/components/`
+    - Atualizar referências de paths no arquivo se necessário
+    - _Requisitos: 2.2, 4.4_
+
+- [ ] 4. Reorganizar componentes UI por categoria
+  - [ ] 4.1 Criar estrutura de pastas para componentes UI
+    - Criar `src/components/ui/buttons/`
+    - Criar `src/components/ui/cards/`
+    - Criar `src/components/ui/effects/`
+    - Criar `src/components/ui/forms/`
+    - Criar `src/components/ui/navigation/`
+    - Criar `src/components/ui/layout/`
+    - _Requisitos: 1.1, 1.2, 4.1, 4.2_
+  - [ ] 4.2 Mover componentes de botões
+    - Mover `button.tsx`, `rainbow-button.tsx`, `shiny-button.tsx`, `shiny-button-contact.tsx` para `ui/buttons/`
+    - Criar `ui/buttons/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+  - [x] 4.3 Mover componentes de cards
+    - Mover `card.tsx`, `testimonial-card.tsx`, `spotlight-card.tsx`, `3d-pin.tsx` para `ui/cards/`
+    - Criar `ui/cards/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+  - [ ] 4.4 Mover componentes de efeitos
+    - Mover `meteors.tsx`, `glowing-effect.tsx`, `sparkles-text.tsx`, `gradient-text.tsx`, `bg-pattern.tsx`, `threads.tsx` para `ui/effects/`
+    - Criar `ui/effects/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+  - [ ] 4.5 Mover componentes de formulários
+    - Mover `avatar.tsx`, `badge.tsx` para `ui/forms/`
+    - Criar `ui/forms/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+  - [ ] 4.6 Mover componentes de navegação
+    - Mover `marquee.tsx` para `ui/navigation/`
+    - Criar `ui/navigation/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+  - [ ] 4.7 Mover componentes de layout
+    - Mover `container-scroll.tsx`, `bento-grid.tsx`, `bento-section.tsx`, `animated-group.tsx` para `ui/layout/`
+    - Criar `ui/layout/index.ts` para re-exports
+    - _Requisitos: 4.1, 4.2_
+
+- [ ] 5. Reorganizar componentes por seções numeradas da página
+  - [ ] 5.1 Criar estrutura de seções numeradas
+    - Criar `src/components/sections/01-header/`
+    - Criar `src/components/sections/02-hero/`
+    - Criar `src/components/sections/03-resources/`
+    - Criar `src/components/sections/04-integration/`
+    - Criar `src/components/sections/05-three-cards/`
+    - Criar `src/components/sections/06-ai-timeline/`
+    - Criar `src/components/sections/07-testimonials/`
+    - Criar `src/components/sections/08-bento-grid/`
+    - Criar `src/components/sections/09-tools-integration/`
+    - Criar `src/components/sections/10-faq/`
+    - Criar `src/components/sections/11-process/`
+    - Criar `src/components/sections/12-contact/`
+    - Criar `src/components/sections/13-footer/`
+    - _Requisitos: 1.1, 1.2, 4.3_
+  - [ ] 5.2 Mover componentes da seção Hero (02)
+    - Mover `hero-section.tsx`, `hero-main.tsx` para `sections/02-hero/`
+    - Mover `digital-serenity-animated-landing-page.tsx` para `sections/02-hero/`
+    - Mover `optimized-orb.tsx` para `sections/02-hero/`
+    - _Requisitos: 4.3_
+  - [ ] 5.3 Mover componentes da seção Resources (03)
+    - Mover `features.tsx` para `sections/03-resources/`
+    - Mover componentes do bloco `features-6.tsx` para `sections/03-resources/`
+    - Criar `resources-section.tsx` baseado na função ResourcesSection do hero-section.tsx
+    - _Requisitos: 4.3_
+  - [ ] 5.4 Mover componentes da seção Integration (04)
+    - Mover `integration-section.tsx` para `sections/04-integration/`
+    - Mover `database-with-rest-api.tsx` para `sections/04-integration/`
+    - _Requisitos: 4.3_
+  - [ ] 5.5 Mover componentes da seção Three Cards (05)
+    - Mover `three-cards-section.tsx` para `sections/05-three-cards/`
+    - Mover `3d-pin.tsx` para `sections/05-three-cards/`
+    - _Requisitos: 4.3_
+  - [ ] 5.6 Mover componentes da seção AI Timeline (06)
+    - Mover `radial-orbital-timeline.tsx` para `sections/06-ai-timeline/`
+    - _Requisitos: 4.3_
+  - [ ] 5.7 Mover componentes da seção Testimonials (07)
+    - Mover `testimonials-with-marquee.tsx` para `sections/07-testimonials/`
+    - Mover `testimonial-card.tsx` para `sections/07-testimonials/`
+    - _Requisitos: 4.3_
+  - [ ] 5.8 Mover componentes da seção Bento Grid (08)
+    - Mover `bento-section.tsx` para `sections/08-bento-grid/`
+    - Mover `bento-grid.tsx` para `sections/08-bento-grid/`
+    - _Requisitos: 4.3_
+  - [ ] 5.9 Criar seções restantes (09-13)
+    - Extrair seção Tools Integration do hero-section.tsx para `sections/09-tools-integration/tools-section.tsx`
+    - Extrair seção FAQ do hero-section.tsx para `sections/10-faq/faq-section.tsx`
+    - Extrair seção Process do hero-section.tsx para `sections/11-process/process-section.tsx`
+    - Extrair seção Contact do hero-section.tsx para `sections/12-contact/contact-section.tsx`
+    - Mover `footer.tsx` e `footer-section.tsx` para `sections/13-footer/`
+    - _Requisitos: 4.3_
+
+- [ ] 6. Reorganizar componentes de layout
+  - [ ] 6.1 Criar estrutura de layout
+    - Criar `src/components/layout/header/`
+    - Criar `src/components/layout/footer/`
+    - _Requisitos: 1.1, 1.2, 4.1_
+  - [ ] 6.2 Mover componentes de footer
+    - Mover `footer.tsx` para `layout/footer/`
+    - Mover `footer-section.tsx` para `layout/footer/`
+    - _Requisitos: 4.1_
+
+- [ ] 7. Reorganizar utilitários e bibliotecas
+  - [ ] 7.1 Criar estrutura expandida para lib
+    - Criar `src/lib/utils/`
+    - Criar `src/lib/hooks/`
+    - Criar `src/lib/types/`
+    - Criar `src/lib/constants/`
+    - _Requisitos: 5.1, 5.3_
+  - [ ] 7.2 Reorganizar utilitários existentes
+    - Mover `utils.ts` para `lib/utils/index.ts`
+    - Mover `mouse-tracker.ts` para `lib/utils/`
+    - Criar re-exports apropriados
+    - _Requisitos: 5.2_
+
+- [ ] 8. Atualizar imports em todos os arquivos
+  - [ ] 8.1 Atualizar imports de componentes UI
+    - Atualizar todos os imports que referenciam componentes movidos em `ui/`
+    - Verificar se paths com `@/components/ui/` ainda funcionam
+    - _Requisitos: 1.1, 4.1, 4.2_
+  - [ ] 8.2 Atualizar imports de seções
+    - Atualizar imports que referenciam componentes de seções movidos
+    - Verificar se não há imports quebrados
+    - _Requisitos: 4.3_
+  - [ ] 8.3 Atualizar imports de layout
+    - Atualizar imports de componentes de footer movidos
+    - _Requisitos: 4.1_
+  - [ ] 8.4 Atualizar imports de utilitários
+    - Atualizar imports de `utils` e `mouse-tracker`
+    - Verificar se alias `@/lib/` ainda funciona
+    - _Requisitos: 5.2_
+
+- [ ] 9. Limpar estrutura antiga
+  - [ ] 9.1 Remover pastas vazias
+    - Remover `src/components/sections/header/` se vazia
+    - Remover `src/styles/` se vazia
+    - Remover `assets/` da raiz se vazia
+    - _Requisitos: 2.1, 2.4_
+  - [ ] 9.2 Remover arquivos duplicados
+    - Verificar se não restaram arquivos duplicados após movimentação
+    - Remover arquivos de backup temporários se criados
+    - _Requisitos: 2.1_
+
+- [ ] 10. Validar e testar reorganização
+  - [ ] 10.1 Testar build do projeto
+    - Executar `npm run build` para verificar se não há erros
+    - Corrigir imports quebrados se encontrados
+    - _Requisitos: 1.1, 6.2_
+  - [ ] 10.2 Testar desenvolvimento
+    - Executar `npm run dev` para verificar funcionamento
+    - Testar navegação e componentes principais
+    - _Requisitos: 6.2_
+  - [ ] 10.3 Verificar assets
+    - Confirmar que logos e imagens carregam corretamente
+    - Verificar se não há 404s para assets
+    - _Requisitos: 3.1, 3.2_
+
+- [ ] 11. Criar arquivos de índice para melhor organização
+  - [ ] 11.1 Criar index files para componentes
+    - Criar `src/components/ui/index.ts` com re-exports organizados
+    - Criar `src/components/sections/index.ts`
+    - Criar `src/components/layout/index.ts`
+    - _Requisitos: 4.1, 4.2, 5.1_
+  - [ ] 11.2 Criar index file para lib
+    - Criar `src/lib/index.ts` com re-exports de utilitários
+    - Facilitar imports futuros
+    - _Requisitos: 5.1, 5.2_

@@ -1,0 +1,195 @@
+/* Otimizações específicas para mobile */
+
+/* Reduzir animações em dispositivos móveis */
+@media (max-width: 768px) {
+  /* Corrigir problemas de touch navigation */
+  html, body {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* Garantir que elementos absolutos não interfiram com touch */
+  .absolute {
+    pointer-events: none !important;
+  }
+  
+  /* Permitir interação apenas em elementos necessários */
+  button, a, input, textarea, select {
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+  
+  /* Remover todos os efeitos blur em mobile */
+  .blur-3xl,
+  .blur-2xl,
+  .blur-xl,
+  .blur-lg,
+  .blur-md,
+  .blur-sm,
+  [class*="blur-"] {
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+  
+  /* Desabilitar todos os efeitos glow */
+  [class*="glow"],
+  [style*="box-shadow"],
+  [style*="filter"],
+  [style*="backdrop-filter"] {
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+  }
+  * {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.3s !important;
+  }
+  
+  /* Desabilitar animações complexas */
+  .disable-mobile-animations {
+    animation: none !important;
+    transform: none !important;
+  }
+  
+  /* Otimizar scroll */
+  body {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Otimizar gradientes */
+  .bg-gradient-to-r,
+  .bg-gradient-to-b,
+  .bg-gradient-to-t {
+    background-attachment: scroll !important;
+  }
+  
+  /* Desabilitar efeitos hover em mobile */
+  *:hover {
+    transform: none !important;
+    scale: none !important;
+  }
+  
+  /* Desabilitar mouse tracking effects */
+  [style*="--x"],
+  [style*="--y"] {
+    background-image: none !important;
+    background-attachment: scroll !important;
+  }
+  
+  /* Desabilitar animações de float */
+  .animate-float,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-reverse,
+  .animate-float-slow-delayed,
+  .animate-float-reverse-delayed {
+    animation: none !important;
+  }
+  
+  /* Responsividade completa para mobile */
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  /* Ajustar espaçamentos para mobile */
+  .py-24 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+  .py-20 { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+  .py-16 { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+  .py-12 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+  
+  .mt-24 { margin-top: 2rem !important; }
+  .mt-20 { margin-top: 1.5rem !important; }
+  .mt-16 { margin-top: 1rem !important; }
+  .mb-16 { margin-bottom: 1rem !important; }
+  .mb-12 { margin-bottom: 0.75rem !important; }
+  
+  /* Ajustar tamanhos de texto para mobile */
+  .text-7xl { font-size: 2.5rem !important; line-height: 1.1 !important; }
+  .text-6xl { font-size: 2.25rem !important; line-height: 1.1 !important; }
+  .text-5xl { font-size: 2rem !important; line-height: 1.2 !important; }
+  .text-4xl { font-size: 1.75rem !important; line-height: 1.2 !important; }
+  .text-3xl { font-size: 1.5rem !important; line-height: 1.3 !important; }
+  .text-2xl { font-size: 1.25rem !important; line-height: 1.3 !important; }
+  
+  /* Ajustar larguras para mobile */
+  .w-\[300px\] { width: 100% !important; max-width: 280px !important; }
+  .h-\[250px\] { height: auto !important; min-height: 200px !important; }
+  
+  /* Grid responsivo */
+  .grid-cols-3 { grid-template-columns: 1fr !important; }
+  .grid-cols-2 { grid-template-columns: 1fr !important; }
+  
+  /* Gaps menores em mobile */
+  .gap-8 { gap: 1rem !important; }
+  .gap-6 { gap: 0.75rem !important; }
+  .gap-4 { gap: 0.5rem !important; }
+  
+  /* Remover overflow hidden que pode causar problemas */
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+  
+  /* Garantir que cards sejam tocáveis */
+  [class*="card"],
+  [class*="Card"] {
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+}
+
+/* Para dispositivos com pouca memória */
+@media (max-width: 480px) {
+  /* Desabilitar sombras complexas */
+  .shadow-2xl,
+  .shadow-xl {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Simplificar bordas */
+  .border-gradient {
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+    background: none !important;
+  }
+}
+
+/* Otimizações para conexões lentas */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lazy loading otimizado */
+.lazy-load {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lazy-load.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Performance hints */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.contain-layout {
+  contain: layout;
+}
+
+.contain-paint {
+  contain: paint;
+}

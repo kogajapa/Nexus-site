@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: 220 90% 56%;
+  --color-1: 0 100% 63%;
+  --color-2: 270 100% 63%;
+  --color-3: 210 100% 63%;
+  --color-4: 195 100% 63%;
+  --color-5: 90 100% 63%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: 220 90% 56%;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  .theme {
+    --animate-marquee: marquee var(--duration) linear infinite;
+    --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+    --animate-gradient: gradient var(--animation-duration, 8s) linear infinite;
+  }
+  :root {
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --brand: 266 100% 50%;
+    --brand-foreground: 270 100% 98%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --color-1: 0 100% 63%;
+    --color-2: 270 100% 63%;
+    --color-3: 210 100% 63%;
+    --color-4: 195 100% 63%;
+    --color-5: 90 100% 63%;
+  }
+  .dark {
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --brand: 266 70% 60%;
+    --brand-foreground: 270 100% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@theme inline {
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes rainbow {
+    0% {
+      background-position: 0%;
+    }
+    100% {
+      background-position: 200%;
+    }
+  }
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+.database {
+  offset-anchor: 10px 0px;
+  animation: database-animation-path;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  animation-duration: 4s;
+  animation-delay: 1s;
+}
+
+.db-light-1 {
+  offset-path: path('M 31 10 v 15 q 0 5 5 5 h 59 q 5 0 5 5 v 25');
+}
+
+.db-light-2 {
+  offset-path: path('M 77 10 v 10 q 0 5 5 5 h 13 q 5 0 5 5 v 25');
+}
+
+.db-light-3 {
+  offset-path: path('M 124 10 v 10 q 0 5 -5 5 h -14 q -5 0 -5 5 v 25');
+}
+
+.db-light-4 {
+  offset-path: path('M 170 10 v 15 q 0 5 -5 5 h -60 q -5 0 -5 5 v 25');
+}
+
+@keyframes database-animation-path {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+/* Admin System Variables */
+:root {
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  --primary: 240 5.9% 10%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --ring: 240 4.9% 83.9%;
+}
+
+/* Admin Dark Theme */
+.admin-dark {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.admin-card-dark {
+  background: #111111;
+  border: 1px solid #1f1f1f;
+  transition: all 0.3s ease;
+}
+
+.admin-card-dark:hover {
+  background: #151515;
+  border-color: #2a2a2a;
+  transform: translateY(-1px);
+}
+
+.admin-sidebar-dark {
+  background: #000000;
+  border-right: 1px solid #1a1a1a;
+}
+
+.admin-header-dark {
+  background: #0a0a0a;
+  border-bottom: 1px solid #1a1a1a;
+  backdrop-filter: blur(10px);
+}
+
+.admin-button-dark {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.admin-button-dark:hover {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+.admin-button-primary-dark {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.admin-button-primary-dark:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.admin-input-dark {
+  background: #111111;
+  border: 1px solid #2a2a2a;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.admin-input-dark:focus {
+  background: #151515;
+  border-color: #ffffff;
+  outline: none;
+}
+
+.admin-text-primary {
+  color: #ffffff;
+}
+
+.admin-text-secondary {
+  color: #a0a0a0;
+}
+
+.admin-text-muted {
+  color: #666666;
+}
+
+.admin-notification {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.admin-loading {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.admin-success {
+  animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
